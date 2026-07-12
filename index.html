@@ -2,17 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Andrew Varughese — Aerospace Portfolio</title>
+<link rel="canonical" href="https://andrewvarughese.me/">
 <meta name="description" content="Andrew Varughese — high school engineer in Westborough, MA. Leads the Westborough Rocketry Club and builds rockets, drones, and embedded projects.">
 <meta name="theme-color" content="#07090F">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Andrew Varughese — Aerospace Portfolio">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Andrew Varughese","email":"mailto:andrewvarughese4@gmail.com","description":"High school engineer in Westborough, MA. Leads the Westborough Rocketry Club and builds rockets, drones, and embedded projects.","affiliation":{"@type":"Organization","name":"Westborough Rocketry Club"},"address":{"@type":"PostalAddress","addressLocality":"Westborough","addressRegion":"MA","addressCountry":"US"},"knowsAbout":["Rocketry","CAD","Embedded Systems","Python","Fusion 360"]}
+{"@context":"https://schema.org","@type":"Person","name":"Andrew Varughese","url":"https://andrewvarughese.me/","email":"mailto:andrewvarughese4@gmail.com","description":"High school engineer in Westborough, MA. Leads the Westborough Rocketry Club and builds rockets, drones, and embedded projects.","affiliation":{"@type":"Organization","name":"Westborough Rocketry Club"},"address":{"@type":"PostalAddress","addressLocality":"Westborough","addressRegion":"MA","addressCountry":"US"},"knowsAbout":["Rocketry","CAD","Embedded Systems","Python","Fusion 360"]}
 </script>
 <meta property="og:description" content="Rocketry club lead at Westborough High School. Scroll to run the full launch sequence.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://andrewvarughese.me/">
+<meta property="og:image" content="https://andrewvarughese.me/wrc-logo.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090F'/%3E%3Cpath d='M32 6c9 9 12 19 12 32H20C20 25 23 15 32 6z' fill='%23FF5A1F'/%3E%3Cpath d='M20 38l-6 12 8-3zM44 38l6 12-8-3z' fill='%23C23310'/%3E%3Cpath d='M32 44c5 4 6 10 0 16-6-6-5-12 0-16z' fill='%235B8CFF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +46,7 @@
     background:var(--bg);
     color:var(--fg);
     font-family:'Inter', sans-serif;
+    overflow-x:hidden;
     overflow-x:clip;
     -webkit-font-smoothing:antialiased;
     animation:pageIn 0.9s ease both;
@@ -270,10 +275,19 @@
   .co-body{ bottom:27%; left:7%; }
   .co-motor{ bottom:12%; right:6%; }
   @media (max-width:760px){
-    .callout{ max-width:158px; font-size:11.5px; padding:11px 12px; }
+    /* single bottom-sheet callout that swaps content per stage */
+    #rocketSvg{ height:min(48vh, 420px); }
+    #rocketWrap{ margin-bottom:12vh; }
+    .callout{
+      top:auto; left:50%; right:auto; bottom:88px;
+      width:calc(100% - 44px); max-width:340px;
+      transform:translate(-50%, 14px);
+      font-size:12.5px; padding:13px 16px;
+    }
+    .callout.visible{ transform:translate(-50%, 0); }
     .callout::after{ display:none; }
-    .co-nose{ left:4%; top:23%; } .co-bay{ right:4%; top:38%; } .co-body{ left:4%; } .co-motor{ right:4%; }
-    .pin-hud{ padding:80px 22px 0; }
+    .pin-hud{ padding:78px 22px 0; }
+    #pinHint{ bottom:24px; max-width:calc(100% - 44px); }
   }
 
   /* ---------- SECTIONS ---------- */
@@ -496,6 +510,54 @@
   /* rendering perf: skip offscreen section work */
   section.block, footer{ content-visibility:auto; contain-intrinsic-size:auto 900px; }
 
+  /* touch polish */
+  a, button{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  .btn:active, a.mail:active, #pinHint:active, .nav-contact:active, #toTop:active{ transform:scale(0.97); }
+  #toTop{ right:max(24px, env(safe-area-inset-right)); bottom:max(24px, env(safe-area-inset-bottom)); }
+
+  /* compact contact pill for mobile nav */
+  .nav-contact{
+    display:none; align-items:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:12px; letter-spacing:0.04em;
+    color:var(--fg); text-decoration:none;
+    border:1px solid var(--line-strong); border-radius:999px; padding:8px 16px;
+    transition:border-color .3s, background .3s;
+  }
+  .nav-contact:hover{ border-color:var(--accent); background:var(--accent-dim); }
+  @media (max-width:760px){ .nav-contact{ display:inline-flex; } }
+
+  /* "right now" strip */
+  .now-strip{
+    margin-top:56px; padding:16px 24px;
+    border:1px solid var(--line); border-radius:999px; background:var(--card);
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    font-size:13.5px; color:var(--fg-dim); width:fit-content;
+  }
+  .now-strip .now-label{
+    font-family:'IBM Plex Mono',monospace; color:var(--accent); font-size:11px;
+    letter-spacing:0.14em; text-transform:uppercase;
+    display:flex; align-items:center; gap:8px;
+  }
+  .now-strip .now-label::before{
+    content:''; width:6px; height:6px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 8px var(--accent); animation:pulse 2.4s ease-in-out infinite;
+  }
+  .now-strip .sep{ color:var(--accent); }
+  @media (max-width:760px){ .now-strip{ border-radius:22px; } }
+
+  /* autopilot hint wording per input type */
+  .hint-tap{ display:none; }
+  @media (hover:none){
+    .hint-l{ display:none; }
+    .hint-tap{ display:inline; }
+  }
+
+  /* very narrow screens */
+  @media (max-width:340px){
+    .hero h1{ font-size:44px; }
+    .stat-list{ gap:12px; }
+  }
+
   /* reduced motion */
   @media (prefers-reduced-motion: reduce){
     .marquee-track{ animation:none; }
@@ -529,6 +591,7 @@
     <li><a class="nl" href="#goals">Trajectory</a></li>
     <li><a class="nl" href="#contact">Contact</a></li>
   </ul>
+  <a class="nav-contact" href="#contact">Contact</a>
 </nav>
 
 <header class="hero" id="top">
@@ -702,7 +765,7 @@
     <div class="callout left co-body" id="coBody"><span class="co-num">003 — AIRFRAME</span><span class="co-body">Body tube and fins, designed in CAD. The structure everything else depends on.</span></div>
     <div class="callout right co-motor" id="coMotor"><span class="co-num">004 — PROPULSION</span><span class="co-body">The part that actually gets it off the ground. Keep scrolling for ignition.</span></div>
 
-    <button id="pinHint" type="button">Scroll to run the countdown · or press L for autopilot</button>
+    <button id="pinHint" type="button">Scroll to run the countdown<span class="hint-l"> · or press L for autopilot</span><span class="hint-tap"> · or tap here for autopilot</span></button>
   </div>
 </div>
 
@@ -719,6 +782,12 @@
       <div class="stat reveal" style="--d:.19s"><div class="n mono"><span data-count="1" data-suffix="">1</span></div><div class="l">Dead club brought back to life</div></div>
       <div class="stat reveal" style="--d:.26s"><div class="n mono"><span data-count="5" data-suffix="">5</span></div><div class="l">MIT Beaver Works prereq courses completed</div></div>
     </div>
+  </div>
+  <div class="now-strip reveal" style="--d:.2s">
+    <span class="now-label">Right now</span>
+    <span>Building the OpenRocket flight assistant</span><span class="sep">·</span>
+    <span>Learning Java</span><span class="sep">·</span>
+    <span>Prepping the club for ARC season</span>
   </div>
 </section>
 
@@ -1052,6 +1121,7 @@
     { el: $('coMotor'), at: 0.45, num: '004', label: 'PROPULSION' }
   ];
   var pS = 0;
+  var mqMobile = window.matchMedia('(max-width:760px)');
   function setStage(num, label){
     if(stageEl.dataset.k === num + label) return;
     stageEl.dataset.k = num + label;
@@ -1093,9 +1163,13 @@
     blueprint.style.opacity = (fMax * 0.9).toFixed(3);
     svgEl.style.setProperty('--bp', fMax.toFixed(3));
 
-    for(var j = 0; j < callouts.length; j++){
-      var c = callouts[j];
-      c.el.classList.toggle('visible', p >= c.at && p <= 0.575);
+    // on phones, show only the active callout as a bottom sheet; on desktop, let them accumulate
+    var activeIdx = -1;
+    for(var j = 0; j < callouts.length; j++){ if(p >= callouts[j].at) activeIdx = j; }
+    for(var j2 = 0; j2 < callouts.length; j2++){
+      var show = p >= callouts[j2].at && p <= 0.575;
+      if(mqMobile.matches) show = show && j2 === activeIdx;
+      callouts[j2].el.classList.toggle('visible', show);
     }
 
     var flicker = 1 + 0.05 * Math.sin(t * 0.045);
@@ -1294,6 +1368,12 @@
   document.addEventListener('visibilitychange', function(){
     document.title = document.hidden ? 'T-∞ — countdown holding' : baseTitle;
   });
+
+  /* ----- for the curious ----- */
+  try{
+    console.log('%c🚀 WRC-01 — you found mission control.', 'color:#FF5A1F; font-size:14px; font-family:monospace;');
+    console.log('%cThe whole site is one hand-tuned HTML file. Want to build something? andrewvarughese4@gmail.com', 'color:#98A0AE; font-family:monospace;');
+  }catch(err){}
 })();
 </script>
 
