@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andrew Varughese — Aerospace Portfolio</title>
+<meta name="description" content="Andrew Varughese — high school engineer in Westborough, MA. Leads the Westborough Rocketry Club and builds rockets, drones, and embedded projects.">
+<meta name="theme-color" content="#07090F">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Andrew Varughese — Aerospace Portfolio">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Andrew Varughese","email":"mailto:andrewvarughese4@gmail.com","description":"High school engineer in Westborough, MA. Leads the Westborough Rocketry Club and builds rockets, drones, and embedded projects.","affiliation":{"@type":"Organization","name":"Westborough Rocketry Club"},"address":{"@type":"PostalAddress","addressLocality":"Westborough","addressRegion":"MA","addressCountry":"US"},"knowsAbout":["Rocketry","CAD","Embedded Systems","Python","Fusion 360"]}
+</script>
+<meta property="og:description" content="Rocketry club lead at Westborough High School. Scroll to run the full launch sequence.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090F'/%3E%3Cpath d='M32 6c9 9 12 19 12 32H20C20 25 23 15 32 6z' fill='%23FF5A1F'/%3E%3Cpath d='M20 38l-6 12 8-3zM44 38l6 12-8-3z' fill='%23C23310'/%3E%3Cpath d='M32 44c5 4 6 10 0 16-6-6-5-12 0-16z' fill='%235B8CFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #07090F;
+    --bg-alt: #0D1119;
+    --fg: #F4F1EA;
+    --fg-dim: #98A0AE;
+    --accent: #FF5A1F;
+    --accent-bright: #FF8A3D;
+    --accent-dim: rgba(255,90,31,0.12);
+    --blue: #5B8CFF;
+    --blue-soft: rgba(91,140,255,0.16);
+    --cream: #F0DDB4;
+    --line: rgba(255,255,255,0.08);
+    --line-strong: rgba(255,255,255,0.14);
+    --card: rgba(255,255,255,0.025);
+    --metal: #C7CDD6;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:'Inter', sans-serif;
+    overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+    animation:pageIn 0.9s ease both;
+  }
+  @keyframes pageIn{ from{ opacity:0; } to{ opacity:1; } }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  .display{ font-family:'Space Grotesk', sans-serif; }
+  ::selection{ background:var(--accent); color:#0B0E14; }
+
+  /* film grain */
+  body::after{
+    content:''; position:fixed; inset:0; z-index:90; pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='0.55'/></svg>");
+    background-size:300px 300px; opacity:0.05; mix-blend-mode:overlay;
+  }
+
+  /* starfield */
+  #stars{ position:fixed; inset:0; z-index:-1; }
+
+  /* scroll progress */
+  #scrollBar{
+    position:fixed; top:0; left:0; right:0; height:2px; z-index:110;
+    background:linear-gradient(90deg, var(--accent), var(--accent-bright));
+    transform-origin:0 50%; transform:scaleX(0);
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 40px;
+    border-bottom:1px solid transparent;
+    transition:background .4s ease, border-color .4s ease, backdrop-filter .4s ease;
+  }
+  nav.scrolled{
+    background:rgba(7,9,15,0.55);
+    -webkit-backdrop-filter:blur(20px) saturate(150%);
+    backdrop-filter:blur(20px) saturate(150%);
+    border-bottom-color:var(--line);
+  }
+  nav .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; letter-spacing:0.05em;
+    text-decoration:none; color:var(--fg);
+  }
+  nav .logo svg{ width:18px; height:18px; display:block; }
+  nav ul{ list-style:none; display:flex; gap:6px; align-items:center; }
+  nav a.nl{
+    color:var(--fg); text-decoration:none; font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
+    opacity:0.65; padding:8px 12px; border-radius:999px;
+    transition:opacity .25s, background .25s, color .25s;
+  }
+  nav a.nl:hover, nav a.nl:focus-visible{ opacity:1; background:rgba(255,255,255,0.06); }
+  nav a.nl.active{ opacity:1; color:var(--accent-bright); }
+  @media (max-width:760px){ nav ul{ display:none; } nav{ padding:14px 22px; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh; display:flex; flex-direction:column; justify-content:center;
+    padding:0 40px; position:relative; max-width:1200px; margin:0 auto;
+  }
+  .hero .eyebrow{
+    display:flex; align-items:center; gap:12px;
+    color:var(--fg-dim); font-size:12px; letter-spacing:0.16em; text-transform:uppercase; margin-bottom:28px;
+  }
+  .hero .eyebrow .dot{
+    width:7px; height:7px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 12px var(--accent); animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{ opacity:1; transform:scale(1);} 50%{ opacity:0.45; transform:scale(0.8);} }
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif; font-weight:700;
+    font-size:clamp(52px, 10.5vw, 136px); line-height:0.96; letter-spacing:-0.03em;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(100deg, var(--accent-bright) 0%, var(--accent) 34%, #FFB380 66%, var(--accent) 100%);
+    background-size:250% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shimmer 9s ease-in-out infinite;
+  }
+  @keyframes shimmer{ 0%,100%{ background-position:0% 50%; } 50%{ background-position:100% 50%; } }
+  .hero p.sub{
+    max-width:600px; margin-top:30px; font-size:clamp(16px,1.6vw,19px); line-height:1.65; color:var(--fg-dim);
+  }
+  .hero p.sub b{ color:var(--fg); font-weight:500; }
+  .hero .cta-row{ display:flex; gap:14px; margin-top:40px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; letter-spacing:0.02em;
+    padding:13px 26px; border-radius:999px; text-decoration:none;
+    transition:transform .3s var(--ease-out), box-shadow .3s var(--ease-out), background .3s, border-color .3s;
+  }
+  .btn.primary{ background:var(--accent); color:#0B0E14; }
+  .btn.primary:hover{ transform:translateY(-2px); box-shadow:0 10px 34px rgba(255,90,31,0.38); }
+  .btn.ghost{ border:1px solid var(--line-strong); color:var(--fg); background:transparent; }
+  .btn.ghost:hover{ transform:translateY(-2px); border-color:rgba(255,255,255,0.3); background:rgba(255,255,255,0.04); }
+  .hero .scroll-cue{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    font-size:11px; color:var(--fg-dim); display:flex; flex-direction:column; align-items:center; gap:10px;
+    letter-spacing:0.14em; text-transform:uppercase;
+  }
+  .hero .scroll-cue .stem{
+    width:1px; height:38px; background:linear-gradient(180deg, transparent, var(--accent));
+    animation:stem 1.8s ease-in-out infinite;
+  }
+  @keyframes stem{ 0%,100%{ transform:scaleY(0.6); opacity:0.5; } 50%{ transform:scaleY(1); opacity:1; } }
+  @media (max-width:760px){ .hero{ padding:0 24px; } }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee-wrap{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    overflow:hidden; white-space:nowrap; padding:15px 0; position:relative;
+  }
+  .marquee-track{ display:inline-flex; animation:scroll-left 30s linear infinite; }
+  .marquee-track span{
+    font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:0.16em;
+    color:var(--fg-dim); padding:0 24px; text-transform:uppercase;
+  }
+  .marquee-track span.accent{ color:var(--accent); padding:0 4px; }
+  @keyframes scroll-left{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* ---------- LAUNCH SEQUENCE (pinned) ---------- */
+  .pin-outer{ height:560vh; position:relative; }
+  .pin-inner{
+    position:sticky; top:0; height:100vh; height:100dvh; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .glow{
+    position:absolute; border-radius:50%; pointer-events:none; opacity:0;
+    left:50%; top:52%; transform:translate(-50%,-50%);
+  }
+  #glowAmbient{
+    width:64vmin; height:64vmin;
+    background:radial-gradient(circle, rgba(255,90,31,0.5) 0%, rgba(255,90,31,0.08) 45%, transparent 68%);
+    filter:blur(24px);
+  }
+  #glowIgnite{
+    width:48vmin; height:48vmin; top:auto; bottom:2%; transform:translateX(-50%);
+    background:radial-gradient(circle, rgba(120,160,255,0.65) 0%, rgba(91,140,255,0.12) 50%, transparent 70%);
+    filter:blur(28px);
+  }
+  #rocketWrap{ position:relative; z-index:2; will-change:transform; }
+  #rocketSvg{ height:min(58vh, 560px); width:auto; overflow:visible; display:block; }
+  #rocketSvg .hairline{ stroke:rgba(255,255,255,0.22); stroke-width:1; fill:none; }
+  #gNose,#gBay,#gBody,#gMotor{ will-change:transform; transform-box:fill-box; transform-origin:50% 50%; }
+  #gFlame{ transform-box:fill-box; transform-origin:50% 0%; opacity:0; will-change:transform,opacity; }
+  #shockRing{ transform-box:fill-box; transform-origin:center; opacity:0; }
+  #gSmoke{ opacity:0; }
+  #gSmoke .puff{ transform-box:fill-box; transform-origin:center; will-change:transform; }
+  #trail{ transform-box:fill-box; transform-origin:50% 0%; opacity:0; }
+  #rocketSvg .bp{ opacity:var(--bp, 0); }
+  #rocketSvg .bp line{ stroke:#5B8CFF; stroke-width:1; stroke-dasharray:2 4; }
+  #rocketSvg .bp circle{ fill:#5B8CFF; }
+  #rocketSvg .bp text{ fill:#8FB0FF; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1px; }
+
+  /* mission progress rail */
+  .rail{ position:absolute; right:36px; top:50%; transform:translateY(-50%); height:46vh; z-index:5; pointer-events:none; }
+  .rail-line{ position:absolute; right:0; top:0; bottom:0; width:2px; background:var(--line); border-radius:2px; }
+  .rail-fill{ position:absolute; top:0; left:0; right:0; height:0%; background:linear-gradient(180deg, var(--accent-bright), var(--accent)); border-radius:2px; }
+  .rail-node{ position:absolute; right:-4px; width:10px; height:10px; border-radius:50%; background:var(--bg); border:2px solid rgba(255,255,255,0.25); transform:translateY(-50%); transition:border-color .3s, box-shadow .3s; }
+  .rail-node span{
+    position:absolute; right:22px; top:50%; transform:translateY(-50%);
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--fg-dim); opacity:0.55; white-space:nowrap; transition:opacity .3s, color .3s;
+  }
+  .rail-node.on{ border-color:var(--accent); box-shadow:0 0 10px rgba(255,90,31,0.6); }
+  .rail-node.on span{ opacity:1; color:var(--accent-bright); }
+  @media (max-width:900px){ .rail{ display:none; } }
+  @media (max-height:640px){
+    #rocketSvg{ height:min(50vh, 460px); }
+    .pin-hud{ padding-top:66px; }
+    .hud-left .clock{ font-size:20px; }
+  }
+
+  .pin-hud{
+    position:absolute; top:0; left:0; right:0; padding:88px 40px 0;
+    display:flex; justify-content:space-between; align-items:flex-start;
+    z-index:5; pointer-events:none;
+  }
+  .hud-left .clock{ font-family:'IBM Plex Mono',monospace; font-size:clamp(22px,3vw,32px); color:var(--fg); letter-spacing:0.02em; }
+  .hud-left .alt{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--fg-dim); margin-top:6px; letter-spacing:0.1em; }
+  .rocket-stage{
+    font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--fg); text-align:right;
+    letter-spacing:0.08em; text-transform:uppercase;
+  }
+  .rocket-stage .num{ color:var(--accent); }
+  #pinHint{
+    position:absolute; bottom:30px; left:50%; transform:translateX(-50%);
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--fg-dim);
+    letter-spacing:0.18em; text-transform:uppercase; z-index:5;
+    background:none; border:1px solid var(--line); border-radius:999px;
+    padding:9px 18px; cursor:pointer;
+    transition:opacity .5s ease, border-color .3s, color .3s;
+  }
+  #pinHint:hover{ border-color:var(--line-strong); color:var(--fg); }
+  #liftoffWord{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    font-weight:700; font-size:clamp(56px,13vw,170px); letter-spacing:0.04em;
+    background:linear-gradient(180deg, #FFFFFF 20%, rgba(244,241,234,0.25) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    opacity:0; z-index:1; pointer-events:none; white-space:nowrap;
+  }
+
+  .callout{
+    position:absolute; max-width:250px; font-size:13px; line-height:1.55;
+    opacity:0; transform:translateY(14px);
+    transition:opacity .5s var(--ease-out), transform .5s var(--ease-out);
+    pointer-events:none; z-index:4;
+    background:rgba(10,13,21,0.55);
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    border:1px solid var(--line); border-radius:14px; padding:14px 16px;
+  }
+  .callout .co-num{ font-family:'IBM Plex Mono',monospace; color:var(--accent); font-size:11px; letter-spacing:0.1em; display:block; margin-bottom:5px; }
+  .callout .co-body{ color:var(--fg-dim); }
+  .callout.visible{ opacity:1; transform:translateY(0); }
+  .callout::after{
+    content:''; position:absolute; top:22px; width:46px;
+    border-top:1px dashed rgba(255,90,31,0.55);
+    transform:scaleX(0); transition:transform .5s var(--ease-out) .15s;
+  }
+  .callout.left::after{ right:-52px; transform-origin:left center; }
+  .callout.right::after{ left:-52px; transform-origin:right center; }
+  .callout.visible::after{ transform:scaleX(1); }
+  .co-nose{ top:25%; left:7%; }
+  .co-bay{ top:40%; right:6%; }
+  .co-body{ bottom:27%; left:7%; }
+  .co-motor{ bottom:12%; right:6%; }
+  @media (max-width:760px){
+    .callout{ max-width:158px; font-size:11.5px; padding:11px 12px; }
+    .callout::after{ display:none; }
+    .co-nose{ left:4%; top:23%; } .co-bay{ right:4%; top:38%; } .co-body{ left:4%; } .co-motor{ right:4%; }
+    .pin-hud{ padding:80px 22px 0; }
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section.block{ padding:130px 40px; max-width:1120px; margin:0 auto; border-top:1px solid var(--line); scroll-margin-top:70px; position:relative; }
+  @media (max-width:760px){ section.block{ padding:90px 24px; } }
+  .block-head{ display:flex; gap:22px; align-items:baseline; margin-bottom:60px; flex-wrap:wrap; }
+  .block-head .idx{ font-family:'IBM Plex Mono',monospace; color:var(--accent); font-size:14px; }
+  .block-head h2{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(30px,4.5vw,52px); letter-spacing:-0.02em; }
+  .block-head .tag{ margin-left:auto; font-size:11px; color:var(--fg-dim); letter-spacing:0.14em; text-transform:uppercase; align-self:center; }
+
+  /* reveal */
+  .reveal{ opacity:0; transform:translateY(30px); transition:opacity .9s var(--ease-out), transform .9s var(--ease-out); transition-delay:var(--d, 0s); }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* about */
+  .about-grid{ display:grid; grid-template-columns:1.25fr 1fr; gap:64px; }
+  @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; gap:48px; } }
+  .about-grid .lede p{ font-size:clamp(17px,1.8vw,19px); line-height:1.75; color:var(--fg); }
+  .about-grid .lede p + p{ margin-top:20px; }
+  .about-grid .lede p .hl{ color:var(--accent-bright); }
+  .stat-list{ display:grid; grid-template-columns:1fr 1fr; gap:20px; align-content:start; }
+  .stat{
+    border:1px solid var(--line); border-radius:18px; padding:22px; background:var(--card);
+    transition:border-color .3s, transform .3s var(--ease-out);
+  }
+  .stat:hover{ border-color:var(--line-strong); transform:translateY(-3px); }
+  .stat .n{ font-family:'Space Grotesk',sans-serif; font-size:clamp(28px,3vw,36px); font-weight:600; color:var(--fg); }
+  .stat .l{ font-size:11px; color:var(--fg-dim); letter-spacing:0.08em; text-transform:uppercase; margin-top:6px; line-height:1.5; }
+
+  /* build log */
+  .log-list{ display:flex; flex-direction:column; gap:16px; }
+  .log-item{
+    display:grid; grid-template-columns:130px 1fr; gap:32px; padding:30px 32px;
+    border:1px solid var(--line); border-radius:20px; background:var(--card);
+    transition:border-color .35s, background .35s, transform .35s var(--ease-out), box-shadow .35s var(--ease-out);
+  }
+  .log-item:hover{
+    border-color:rgba(255,90,31,0.35); background:rgba(255,255,255,0.04);
+    transform:translateY(-3px); box-shadow:0 18px 48px rgba(0,0,0,0.35);
+  }
+  .log-item .status{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--fg-dim); display:flex; align-items:flex-start; gap:8px; padding-top:5px;
+  }
+  .log-item .status::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--fg-dim); margin-top:3px; flex-shrink:0; }
+  .log-item .status.shipped{ color:#7ED9A0; } .log-item .status.shipped::before{ background:#7ED9A0; box-shadow:0 0 10px rgba(126,217,160,0.7); }
+  .log-item .status.building{ color:var(--accent-bright); } .log-item .status.building::before{ background:var(--accent); box-shadow:0 0 10px rgba(255,90,31,0.7); }
+  .log-item .status.deck{ color:var(--blue); } .log-item .status.deck::before{ background:var(--blue); box-shadow:0 0 10px rgba(91,140,255,0.7); }
+  .log-item h3{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:21px; margin-bottom:9px; letter-spacing:-0.01em; }
+  .log-item p{ color:var(--fg-dim); font-size:15px; line-height:1.65; margin-bottom:16px; max-width:600px; }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tags span{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; padding:5px 11px;
+    border:1px solid var(--line); border-radius:999px; color:var(--fg-dim);
+  }
+  @media (max-width:700px){ .log-item{ grid-template-columns:1fr; gap:12px; padding:24px; } }
+
+  /* rocketry */
+  .rocketry-wrap{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:start; }
+  @media (max-width:860px){ .rocketry-wrap{ grid-template-columns:1fr; } }
+  .rocketry-wrap .copy p{ font-size:16.5px; line-height:1.8; color:var(--fg-dim); }
+  .rocketry-wrap .copy p + p{ margin-top:18px; }
+  .rocketry-wrap .copy p b{ color:var(--fg); font-weight:500; }
+  .side-stack{ display:flex; flex-direction:column; gap:22px; }
+  .logo-card{
+    border:1px solid var(--line); border-radius:20px; background:var(--card);
+    padding:26px; display:flex; align-items:center; gap:22px;
+    transition:border-color .35s, transform .35s var(--ease-out);
+  }
+  .logo-card:hover{ border-color:rgba(91,140,255,0.4); transform:translateY(-3px); }
+  .logo-card svg{ width:136px; height:136px; flex-shrink:0; border-radius:20px; }
+  .logo-card .lc-name{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:17px; }
+  .logo-card .lc-sub{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--fg-dim); letter-spacing:0.08em; text-transform:uppercase; margin-top:6px; line-height:1.7; }
+  .event-card{
+    border:1px solid var(--line); border-radius:20px; padding:28px; background:var(--card);
+    transition:border-color .35s, transform .35s var(--ease-out);
+  }
+  .event-card:hover{ border-color:rgba(255,90,31,0.35); transform:translateY(-3px); }
+  .event-card .eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:12px; }
+  .event-card h4{ font-family:'Space Grotesk',sans-serif; font-size:23px; margin-bottom:10px; }
+  .event-card > p{ color:var(--fg-dim); font-size:14px; line-height:1.65; }
+  .event-card .meta{ display:grid; grid-template-columns:1fr 1fr; gap:16px 18px; margin-top:20px; padding-top:20px; border-top:1px solid var(--line); }
+  .event-card .meta div{ font-size:12px; color:var(--fg-dim); }
+  .event-card .meta b{ display:block; color:var(--fg); font-family:'Space Grotesk',sans-serif; font-size:17px; margin-bottom:2px; }
+
+  /* skills */
+  .skills-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px; margin-bottom:60px; }
+  .skill-chip{
+    border:1px solid var(--line); border-radius:16px; padding:20px; background:var(--card);
+    transition:border-color .3s, transform .3s var(--ease-out);
+  }
+  .skill-chip:hover{ border-color:rgba(255,90,31,0.4); transform:translateY(-3px); }
+  .skill-chip .lbl{ font-family:'Space Grotesk',sans-serif; font-size:15.5px; font-weight:500; }
+  .skill-chip .sub{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--fg-dim); margin-top:5px; }
+  .program-row{ border-top:1px solid var(--line); padding-top:40px; }
+  .program-row h4{ font-family:'Space Grotesk',sans-serif; font-size:15px; margin-bottom:16px; color:var(--fg-dim); text-transform:uppercase; letter-spacing:0.08em; }
+  .program-tags{ display:flex; flex-wrap:wrap; gap:10px; }
+  .program-tags span{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; padding:7px 14px;
+    background:var(--accent-dim); color:var(--accent-bright); border-radius:999px;
+  }
+
+  /* trajectory */
+  .goal-block .big-line{
+    font-family:'Space Grotesk',sans-serif; font-weight:600;
+    font-size:clamp(27px,4.4vw,50px); line-height:1.22; max-width:880px; letter-spacing:-0.02em;
+  }
+  .goal-block .big-line em{ color:var(--accent); font-style:normal; }
+  .goal-block .footnote{ margin-top:28px; color:var(--fg-dim); font-size:15.5px; max-width:600px; line-height:1.75; }
+  .goal-block .footnote b{ color:var(--fg); font-weight:500; }
+
+  .timeline{ margin-top:72px; position:relative; padding-left:26px; }
+  .timeline::before{
+    content:''; position:absolute; left:5px; top:8px; bottom:8px; width:1px;
+    background:linear-gradient(180deg, var(--accent), rgba(255,90,31,0.06));
+  }
+  .t-item{ position:relative; padding:0 0 40px 26px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item .t-dot{
+    position:absolute; left:-25px; top:6px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent);
+  }
+  .t-item.done .t-dot{ background:var(--accent); box-shadow:0 0 14px rgba(255,90,31,0.55); }
+  .t-item.future .t-dot{ border-color:var(--blue); }
+  .t-item h4{ font-family:'Space Grotesk',sans-serif; font-size:18px; font-weight:600; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .t-item .chip{
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
+    padding:3px 10px; border-radius:999px; border:1px solid var(--line); color:var(--fg-dim);
+  }
+  .t-item .chip.now{ color:var(--accent-bright); border-color:rgba(255,90,31,0.45); }
+  .t-item .chip.next{ color:var(--blue); border-color:rgba(91,140,255,0.45); }
+  .t-item p{ color:var(--fg-dim); font-size:14.5px; line-height:1.65; margin-top:7px; max-width:620px; }
+
+  /* footer */
+  footer{ padding:130px 40px 60px; border-top:1px solid var(--line); max-width:1120px; margin:0 auto; scroll-margin-top:70px; }
+  @media (max-width:760px){ footer{ padding:90px 24px 50px; } }
+  footer .foot-grid{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:44px; }
+  footer h2{ font-family:'Space Grotesk',sans-serif; font-size:clamp(34px,5.5vw,64px); letter-spacing:-0.02em; line-height:1.05; }
+  footer h2 em{ color:var(--accent); font-style:normal; }
+  a.mail{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--fg); text-decoration:none;
+    border:1px solid var(--line-strong); border-radius:999px; padding:14px 26px;
+    transition:border-color .3s, background .3s, transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+  }
+  a.mail:hover{
+    border-color:var(--accent); background:var(--accent-dim);
+    transform:translateY(-2px); box-shadow:0 12px 36px rgba(255,90,31,0.22);
+  }
+  footer .copy{ margin-top:80px; font-size:12px; color:var(--fg-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+
+  /* skip link + focus */
+  .skip{
+    position:fixed; top:-64px; left:16px; z-index:200;
+    background:var(--accent); color:#0B0E14; text-decoration:none;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:13px;
+    padding:10px 18px; border-radius:999px; transition:top .3s ease;
+  }
+  .skip:focus{ top:14px; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+
+  /* scrollbar */
+  html{ scrollbar-color:#232834 #07090F; scrollbar-width:thin; }
+  ::-webkit-scrollbar{ width:11px; }
+  ::-webkit-scrollbar-track{ background:var(--bg); }
+  ::-webkit-scrollbar-thumb{ background:#20242F; border-radius:99px; border:3px solid var(--bg); }
+  ::-webkit-scrollbar-thumb:hover{ background:#2E3441; }
+
+  /* hero line intro + ambient aurora */
+  .hl-line{ display:block; overflow:hidden; }
+  .hl-inner{ display:inline-block; transform:translateY(112%); animation:lineUp 1s var(--ease-out) .1s forwards; }
+  .hl-line:nth-child(2) .hl-inner{ animation-delay:.24s; }
+  /* the gradient line needs both animations, or shimmer overrides the slide-up and hides the name */
+  .hero h1 .hl-inner.grad{ animation:lineUp 1s var(--ease-out) .24s forwards, shimmer 9s ease-in-out infinite; }
+  @keyframes lineUp{ to{ transform:translateY(0); } }
+  .aurora{ position:absolute; border-radius:50%; pointer-events:none; z-index:-1; }
+  .aurora.a1{
+    width:56vw; height:56vw; left:-14vw; top:-8vw;
+    background:radial-gradient(circle, rgba(255,90,31,0.07) 0%, transparent 62%);
+    animation:driftA 34s ease-in-out infinite alternate;
+  }
+  .aurora.a2{
+    width:48vw; height:48vw; right:-16vw; bottom:-10vw;
+    background:radial-gradient(circle, rgba(91,140,255,0.06) 0%, transparent 62%);
+    animation:driftB 41s ease-in-out infinite alternate;
+  }
+  @keyframes driftA{ from{ transform:translate(0,0) scale(1); } to{ transform:translate(6vw,4vw) scale(1.15); } }
+  @keyframes driftB{ from{ transform:translate(0,0) scale(1.1); } to{ transform:translate(-5vw,-3vw) scale(1); } }
+
+  /* marquee: pause on hover */
+  .marquee-wrap:hover .marquee-track{ animation-play-state:paused; }
+
+  /* club logo: real image with drawn fallback */
+  .logo-emblem{ width:136px; height:136px; flex-shrink:0; border-radius:20px; overflow:hidden; }
+  .logo-emblem img, .logo-emblem svg{ width:100%; height:100%; display:block; object-fit:cover; }
+  .logo-emblem svg{ display:none; }
+  .logo-emblem.noimg img{ display:none; }
+  .logo-emblem.noimg svg{ display:block; }
+
+  /* back-to-top rocket */
+  #toTop{
+    position:fixed; right:24px; bottom:24px; z-index:95;
+    width:48px; height:48px; border-radius:50%; border:1px solid var(--line-strong);
+    background:rgba(10,13,21,0.6);
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    opacity:0; transform:translateY(14px); pointer-events:none;
+    transition:opacity .4s var(--ease-out), transform .4s var(--ease-out), border-color .3s;
+  }
+  #toTop.show{ opacity:1; transform:none; pointer-events:auto; }
+  #toTop:hover{ border-color:var(--accent); }
+  #toTop svg{ width:20px; height:20px; transition:transform .35s var(--ease-out), opacity .35s; }
+  #toTop:hover svg{ transform:translateY(-3px); }
+  #toTop.fly svg{ transform:translateY(-32px); opacity:0; transition:transform .5s ease-in, opacity .5s ease-in; }
+
+  /* timeline draws itself in */
+  .timeline::before{ transform:scaleY(0); transform-origin:top; }
+  .timeline.in::before{ transform:scaleY(1); transition:transform 1.6s var(--ease-out); }
+
+  /* rendering perf: skip offscreen section work */
+  section.block, footer{ content-visibility:auto; contain-intrinsic-size:auto 900px; }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{ animation:none; }
+    .hero .scroll-cue .stem, .hero .eyebrow .dot, .hero h1 .grad{ animation:none; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    body{ animation:none; }
+    .hl-inner, .hero h1 .hl-inner.grad{ animation:none; transform:none; }
+    .aurora{ animation:none; }
+    .timeline::before{ transform:scaleY(1); }
+  }
+  body.rm .pin-outer{ height:100vh; }
+  body.rm .callout{ opacity:1; transform:none; }
+  body.rm .callout::after{ transform:scaleX(1); }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#about">Skip to content</a>
+<div id="scrollBar"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<nav id="topNav">
+  <a class="logo" href="#top" aria-label="Andrew Varughese — home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c3.4 3.4 4.6 7.2 4.6 12H7.4c0-4.8 1.2-8.6 4.6-12z" fill="#FF5A1F"/><path d="M7.6 14l-2.4 4.6 3.2-1.2zM16.4 14l2.4 4.6-3.2-1.2z" fill="#C23310"/><path d="M12 16.2c1.9 1.5 2.2 3.7 0 6-2.2-2.3-1.9-4.5 0-6z" fill="#5B8CFF"/></svg>
+    <span>AV</span>
+  </a>
+  <ul>
+    <li><a class="nl" href="#log">Build Log</a></li>
+    <li><a class="nl" href="#rocketry">Rocketry</a></li>
+    <li><a class="nl" href="#skills">Skills</a></li>
+    <li><a class="nl" href="#goals">Trajectory</a></li>
+    <li><a class="nl" href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="aurora a1" aria-hidden="true"></div>
+  <div class="aurora a2" aria-hidden="true"></div>
+  <div class="eyebrow"><span class="dot"></span><span>42.27° N&nbsp;/&nbsp;71.62° W — Westborough, MA</span></div>
+  <h1 class="display" aria-label="Andrew Varughese"><span class="hl-line" aria-hidden="true"><span class="hl-inner">ANDREW</span></span><span class="hl-line" aria-hidden="true"><span class="hl-inner grad">VARUGHESE</span></span></h1>
+  <p class="sub">Sophomore at Westborough High School. I design parts in Fusion 360, lay out PCBs, and write the embedded code that makes hardware do things. I also lead the rocketry club I brought back from the dead. Next stop: aerospace engineering at MIT. Scroll down to take a rocket apart.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="#pinOuter">Start the countdown ↓</a>
+    <a class="btn ghost" href="#log">See the build log</a>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="stem"></span></div>
+</header>
+
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Rocketry</span><span class="accent">·</span>
+    <span>Embedded Systems</span><span class="accent">·</span>
+    <span>PCB Design</span><span class="accent">·</span>
+    <span>CAD</span><span class="accent">·</span>
+    <span>Hardware</span><span class="accent">·</span>
+    <span>Flight Simulation</span><span class="accent">·</span>
+    <span>Westborough Rocketry Club</span><span class="accent">·</span>
+    <span>Aiming for MIT</span><span class="accent">·</span>
+    <span>Rocketry</span><span class="accent">·</span>
+    <span>Embedded Systems</span><span class="accent">·</span>
+    <span>PCB Design</span><span class="accent">·</span>
+    <span>CAD</span><span class="accent">·</span>
+    <span>Hardware</span><span class="accent">·</span>
+    <span>Flight Simulation</span><span class="accent">·</span>
+    <span>Westborough Rocketry Club</span><span class="accent">·</span>
+    <span>Aiming for MIT</span><span class="accent">·</span>
+  </div>
+</div>
+
+<div class="pin-outer" id="pinOuter">
+  <div class="pin-inner">
+    <div class="glow" id="glowAmbient"></div>
+    <div class="glow" id="glowIgnite"></div>
+    <div id="liftoffWord" class="display" aria-hidden="true">LIFTOFF</div>
+
+    <div class="pin-hud">
+      <div class="hud-left">
+        <div class="clock" id="clock">T-10.0</div>
+        <div class="alt" id="alt">ALT 0000 M</div>
+        <div class="alt" id="vel">VEL 0000 M/S</div>
+      </div>
+      <div class="rocket-stage" id="stageLabel"><span class="num">000</span> — STANDBY</div>
+    </div>
+
+    <div class="rail" aria-hidden="true">
+      <div class="rail-line"><div class="rail-fill" id="railFill"></div></div>
+      <div class="rail-node" data-at="0" style="top:0%"><span>Standby</span></div>
+      <div class="rail-node" data-at="0.09" style="top:9%"><span>Separation</span></div>
+      <div class="rail-node" data-at="0.58" style="top:58%"><span>Restack</span></div>
+      <div class="rail-node" data-at="0.80" style="top:80%"><span>Ignition</span></div>
+      <div class="rail-node" data-at="0.87" style="top:87%"><span>Liftoff</span></div>
+    </div>
+
+    <div id="rocketWrap">
+      <svg id="rocketSvg" viewBox="0 0 320 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exploded view of a model rocket">
+        <defs>
+          <linearGradient id="gradCream" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#F8ECCE"/><stop offset="0.55" stop-color="#EFD9AB"/><stop offset="1" stop-color="#D9BC85"/>
+          </linearGradient>
+          <linearGradient id="gradBody" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#FF9A4D"/><stop offset="0.5" stop-color="#FF5A1F"/><stop offset="1" stop-color="#C23310"/>
+          </linearGradient>
+          <linearGradient id="gradFin" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#E04A16"/><stop offset="1" stop-color="#94220A"/>
+          </linearGradient>
+          <linearGradient id="gradMetal" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#9AA3B4"/><stop offset="0.5" stop-color="#6E7787"/><stop offset="1" stop-color="#454D5C"/>
+          </linearGradient>
+          <linearGradient id="gradBell" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#7B8496"/><stop offset="0.5" stop-color="#3A4150"/><stop offset="1" stop-color="#232834"/>
+          </linearGradient>
+          <radialGradient id="gradGlass" cx="0.38" cy="0.35" r="0.85">
+            <stop offset="0" stop-color="#CFE0FF"/><stop offset="0.55" stop-color="#5B8CFF"/><stop offset="1" stop-color="#2B4EA8"/>
+          </radialGradient>
+          <linearGradient id="flameOuter" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7FA5FF"/><stop offset="0.7" stop-color="#4F7DF7" stop-opacity="0.55"/><stop offset="1" stop-color="#4F7DF7" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="flameMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#BFD4FF"/><stop offset="1" stop-color="#7FA5FF" stop-opacity="0"/>
+          </linearGradient>
+          <pattern id="gridP" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M24 0H0V24" fill="none" stroke="rgba(91,140,255,0.09)" stroke-width="1"/>
+          </pattern>
+          <radialGradient id="smokeG">
+            <stop offset="0" stop-color="#C9D2DC" stop-opacity="0.5"/><stop offset="0.6" stop-color="#AEB9C6" stop-opacity="0.2"/><stop offset="1" stop-color="#AEB9C6" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="trailG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#BFD4FF" stop-opacity="0.75"/><stop offset="0.4" stop-color="#7FA5FF" stop-opacity="0.3"/><stop offset="1" stop-color="#7FA5FF" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <g id="gBlueprint" opacity="0">
+          <rect x="26" y="10" width="268" height="646" fill="url(#gridP)"/>
+          <line x1="26" y1="10" x2="26" y2="656" stroke="rgba(91,140,255,0.25)" stroke-width="1"/>
+          <line x1="294" y1="10" x2="294" y2="656" stroke="rgba(91,140,255,0.25)" stroke-width="1"/>
+          <g stroke="rgba(91,140,255,0.4)" stroke-width="1">
+            <line x1="150" y1="332" x2="170" y2="332"/><line x1="160" y1="322" x2="160" y2="342"/>
+          </g>
+          <circle cx="160" cy="332" r="15" fill="none" stroke="rgba(91,140,255,0.3)" stroke-width="1"/>
+        </g>
+
+        <line id="guideLine" x1="160" y1="16" x2="160" y2="620" stroke="#FF5A1F" stroke-width="1.2" stroke-dasharray="3 7" opacity="0"/>
+
+        <g id="gSmoke">
+          <circle class="puff" cx="118" cy="598" r="34" fill="url(#smokeG)"/>
+          <circle class="puff" cx="202" cy="598" r="34" fill="url(#smokeG)"/>
+          <circle class="puff" cx="90" cy="606" r="28" fill="url(#smokeG)"/>
+          <circle class="puff" cx="230" cy="606" r="28" fill="url(#smokeG)"/>
+          <circle class="puff" cx="146" cy="612" r="40" fill="url(#smokeG)"/>
+          <circle class="puff" cx="178" cy="614" r="36" fill="url(#smokeG)"/>
+        </g>
+        <rect id="trail" x="155" y="588" width="10" height="740" rx="5" fill="url(#trailG)"/>
+
+        <g id="gMotor">
+          <path d="M112 500 L112 506 L134 532 L186 532 L208 506 L208 500 Z" fill="url(#gradMetal)"/>
+          <path d="M136 532 L127 570 C127 577 141 581 160 581 C179 581 193 577 193 570 L184 532 Z" fill="url(#gradBell)"/>
+          <path d="M129 568 C133 574 145 578 160 578" class="hairline" opacity="0.6"/>
+          <line x1="140" y1="536" x2="135 " y2="566" class="hairline" opacity="0.4"/>
+          <g class="bp"><line x1="108" y1="540" x2="74" y2="540"/><circle cx="108" cy="540" r="2"/><text x="70" y="544" text-anchor="end">MTR-F</text></g>
+        </g>
+
+        <g id="gBody">
+          <path d="M112 420 L56 514 L56 530 L112 496 Z" fill="url(#gradFin)"/>
+          <path d="M208 420 L264 514 L264 530 L208 496 Z" fill="url(#gradFin)"/>
+          <rect x="112" y="282" width="96" height="219" fill="url(#gradBody)"/>
+          <rect x="124" y="282" width="13" height="219" fill="#FFFFFF" opacity="0.13"/>
+          <line x1="112" y1="332" x2="208" y2="332" stroke="#8F2008" stroke-width="1.4" opacity="0.55"/>
+          <line x1="112" y1="452" x2="208" y2="452" stroke="#8F2008" stroke-width="1.4" opacity="0.55"/>
+          <text x="188" y="350" transform="rotate(90 188 350)" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="4" fill="#F8ECCE" opacity="0.8">WRC-01</text>
+          <path d="M151 430 L147 514 L173 514 L169 430 Z" fill="#8F2008"/>
+          <path d="M151 430 L147 514" stroke="#FF9A4D" stroke-width="1" opacity="0.35" fill="none"/>
+          <g class="bp"><line x1="212" y1="391" x2="246" y2="391"/><circle cx="212" cy="391" r="2"/><text x="250" y="395">BT-80</text></g>
+        </g>
+
+        <g id="gBay">
+          <rect x="110" y="208" width="100" height="8" rx="2" fill="#2A2F3A"/>
+          <rect x="112" y="216" width="96" height="62" fill="url(#gradMetal)"/>
+          <circle cx="160" cy="247" r="19" fill="url(#gradGlass)"/>
+          <circle cx="160" cy="247" r="19" fill="none" stroke="#C7CDD6" stroke-width="2.5"/>
+          <circle cx="153" cy="240" r="5" fill="#FFFFFF" opacity="0.55"/>
+          <circle cx="122" cy="247" r="2.2" fill="#2A2F3A"/>
+          <circle cx="198" cy="247" r="2.2" fill="#2A2F3A"/>
+          <g class="bp"><line x1="108" y1="247" x2="74" y2="247"/><circle cx="108" cy="247" r="2"/><text x="70" y="251" text-anchor="end">AV-BAY</text></g>
+        </g>
+
+        <g id="gNose">
+          <path d="M160 40 C196 84 208 142 208 208 L112 208 C112 142 124 84 160 40 Z" fill="url(#gradCream)"/>
+          <path d="M147 62 C135 92 128 140 127 200" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.28"/>
+          <path d="M160 40 C196 84 208 142 208 208" stroke="#B99A64" stroke-width="1.5" fill="none" opacity="0.5"/>
+          <g class="bp"><line x1="212" y1="124" x2="246" y2="124"/><circle cx="212" cy="124" r="2"/><text x="250" y="128">NC-01</text></g>
+        </g>
+
+        <g id="gFlame">
+          <path d="M160 582 C182 596 187 622 160 674 C133 622 138 596 160 582 Z" fill="url(#flameOuter)"/>
+          <path d="M160 584 C176 595 179 616 160 650 C141 616 144 595 160 584 Z" fill="url(#flameMid)"/>
+          <path d="M160 586 C170 594 171 607 160 626 C149 607 150 594 160 586 Z" fill="#E7EFFF"/>
+        </g>
+        <circle id="shockRing" cx="160" cy="588" r="46" fill="none" stroke="#9FBAFF" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="callout left co-nose" id="coNose"><span class="co-num">001 — RECOVERY</span><span class="co-body">Nose cone + parachute bay. First part out, last part back on the ground safely.</span></div>
+    <div class="callout right co-bay" id="coBay"><span class="co-num">002 — AVIONICS</span><span class="co-body">Where the electronics ride: the altimeter and sensors that record what the flight actually did.</span></div>
+    <div class="callout left co-body" id="coBody"><span class="co-num">003 — AIRFRAME</span><span class="co-body">Body tube and fins, designed in CAD. The structure everything else depends on.</span></div>
+    <div class="callout right co-motor" id="coMotor"><span class="co-num">004 — PROPULSION</span><span class="co-body">The part that actually gets it off the ground. Keep scrolling for ignition.</span></div>
+
+    <button id="pinHint" type="button">Scroll to run the countdown · or press L for autopilot</button>
+  </div>
+</div>
+
+<section class="block" id="about">
+  <div class="block-head reveal"><span class="idx mono">001</span><h2 class="display">Recovery — About</h2><span class="tag">Who's building this</span></div>
+  <div class="about-grid">
+    <div class="lede reveal">
+      <p>I'm a sophomore at Westborough High School, and I build across the whole stack: <span class="hl">CAD models that become 3D-printed parts, PCB layouts and circuits that become working hardware, and the embedded code that ties it all together</span>. Rockets are where all of it has to work at once, which is exactly why I like them.</p>
+      <p>I worked through every prerequisite course for MIT Beaver Works' autonomous drone racing program, covering flight control, quadrotors, Python, and a lot of linear algebra, and I still use that material constantly. I also lead our school's rocketry club, which was completely dead when I took it over. Today there are fifteen of us building and flying together.</p>
+    </div>
+    <div class="stat-list">
+      <div class="stat reveal" style="--d:.05s"><div class="n mono"><span data-count="15" data-suffix="">15</span></div><div class="l">Club members building &amp; flying</div></div>
+      <div class="stat reveal" style="--d:.12s"><div class="n mono"><span data-count="3" data-suffix="+">3+</span></div><div class="l">Languages in active use</div></div>
+      <div class="stat reveal" style="--d:.19s"><div class="n mono"><span data-count="1" data-suffix="">1</span></div><div class="l">Dead club brought back to life</div></div>
+      <div class="stat reveal" style="--d:.26s"><div class="n mono"><span data-count="5" data-suffix="">5</span></div><div class="l">MIT Beaver Works prereq courses completed</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="log">
+  <div class="block-head reveal"><span class="idx mono">002</span><h2 class="display">Avionics — Build Log</h2><span class="tag">Hardware &amp; software</span></div>
+  <div class="log-list">
+    <div class="log-item reveal">
+      <div class="status shipped">Shipped</div>
+      <div>
+        <h3>Animated Face Companion</h3>
+        <p>A Raspberry Pi 3B+ with a small OLED screen that acts like a face. It blinks, has moods, and reacts when you scan RFID tags, with a different message for each tag. Most of the work turned out to be debugging: timing problems, glitchy drawing, and getting the expressions to actually look like expressions.</p>
+        <div class="tags"><span>Raspberry Pi</span><span>OLED</span><span>RFID</span><span>Python</span></div>
+      </div>
+    </div>
+    <div class="log-item reveal" style="--d:.05s">
+      <div class="status shipped">Shipped</div>
+      <div>
+        <h3>Quadrotor PID Flight Sim</h3>
+        <p>A Python simulator I wrote while working through the MIT Beaver Works coursework. It models a quadrotor held level by PID loops, lets you add wind to knock it around, and plots what the controller does to recover. Tuning the gains myself taught me more than the lectures did.</p>
+        <div class="tags"><span>Python</span><span>PID Control</span><span>NumPy</span><span>Matplotlib</span></div>
+      </div>
+    </div>
+    <div class="log-item reveal" style="--d:.1s">
+      <div class="status building">In Development</div>
+      <div>
+        <h3>OpenRocket Flight Assistant</h3>
+        <p>A Raspberry Pi tool that reads OpenRocket's .ork simulation files and flags stability or recovery problems before we launch. Results show up through a little pixel-art assistant. It started as an excuse to learn XML parsing and is turning into an actual pre-flight check for the club.</p>
+        <div class="tags"><span>XML Parsing</span><span>Raspberry Pi</span><span>OpenRocket</span></div>
+      </div>
+    </div>
+    <div class="log-item reveal" style="--d:.15s">
+      <div class="status building">In Development</div>
+      <div>
+        <h3>Parametric Rocket Parts Library</h3>
+        <p>A set of parametric Fusion 360 models for nose cones, fin cans, and centering rings. Type in a body tube diameter and it's ready to print. The goal is for a new club member to go from idea to printed part in one meeting.</p>
+        <div class="tags"><span>Fusion 360</span><span>Parametric CAD</span><span>3D Printing</span></div>
+      </div>
+    </div>
+    <div class="log-item reveal" style="--d:.2s">
+      <div class="status building">In Development</div>
+      <div>
+        <h3>Drone Signal Mapper</h3>
+        <p>A drone that records GPS position and RF signal strength while it flies, then turns the log into a heatmap of where control signal drops out. Useful for anyone flying somewhere new.</p>
+        <div class="tags"><span>Drones</span><span>RF</span><span>GPS</span><span>Mapping</span></div>
+      </div>
+    </div>
+    <div class="log-item reveal" style="--d:.25s">
+      <div class="status deck">On Deck</div>
+      <div>
+        <h3>Launch Control Box</h3>
+        <p>An ignition controller for club launch days: key-switch arming, a continuity check, and one big red button. Modeled on how real launch ranges handle safety, scaled down to what a school club actually needs.</p>
+        <div class="tags"><span>Relays</span><span>Safety Interlocks</span><span>Electronics</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="rocketry">
+  <div class="block-head reveal"><span class="idx mono">003</span><h2 class="display">Airframe — Rocketry</h2><span class="tag">Westborough Rocketry Club</span></div>
+  <div class="rocketry-wrap">
+    <div class="copy reveal">
+      <p>When I took over the <b>Westborough Rocketry Club</b>, it was dead. No meetings, no launches, nobody showing up. Rebuilding it took a while, but now <b>we're an active 15-member club</b>. I run the meetings and teach CAD to anyone who wants to learn it, and we plan our builds and launch days together.</p>
+      <p>We've flown in the <b>American Rocketry Challenge</b>, and every flight changed how we built the next rocket. For next season the plan is better preparation: <b>altimeter data from every launch and OpenRocket sims before we fly</b>, so we find problems on a screen instead of on the pad.</p>
+      <p>Last June we put on <b>Rocket Day</b>, a full-day program to get middle schoolers into rocketry. I led the planning and the whole club made it happen. Presentation, CAD lesson, build, lunch, and a real launch at the end.</p>
+    </div>
+    <div class="side-stack">
+      <div class="logo-card reveal" style="--d:.08s">
+        <div class="logo-emblem">
+        <img src="wrc-logo.png" alt="Westborough Rocketry Club logo" width="136" height="136" onerror="var s=this,a=['wrc-logo.jpg','wrc-logo.jpeg','wrc-logo.webp'],i=s.dataset.i|0;if(i<a.length){s.dataset.i=i+1;s.src=a[i];}else{s.parentNode.classList.add('noimg');}">
+        <svg viewBox="0 0 240 240" role="img" aria-label="Westborough Rocketry Club logo">
+          <defs>
+            <linearGradient id="wrcBooster" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FF8A2E"/><stop offset="0.55" stop-color="#E8431A"/><stop offset="1" stop-color="#C22711"/>
+            </linearGradient>
+            <linearGradient id="wrcCream" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F8ECCE"/><stop offset="0.6" stop-color="#F0DDB0"/><stop offset="1" stop-color="#E2C48F"/>
+            </linearGradient>
+            <linearGradient id="wrcFlame" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6D96F8"/><stop offset="1" stop-color="#3757D6"/>
+            </linearGradient>
+            <filter id="wrcNoise">
+              <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
+              <feColorMatrix type="saturate" values="0"/>
+            </filter>
+          </defs>
+          <rect width="240" height="240" fill="#0B0D13"/>
+          <ellipse cx="235" cy="90" rx="70" ry="85" fill="#4A5560" opacity="0.18"/>
+          <ellipse cx="0" cy="150" rx="55" ry="70" fill="#4A5560" opacity="0.12"/>
+          <ellipse cx="30" cy="228" rx="95" ry="48" fill="#8FA3AD" opacity="0.28"/>
+          <ellipse cx="215" cy="232" rx="100" ry="52" fill="#8FA3AD" opacity="0.24"/>
+          <ellipse cx="120" cy="252" rx="130" ry="55" fill="#7E939E" opacity="0.16"/>
+          <path d="M29 53 C31.5 68 34 71 47 75 C34 79 31.5 82 29 99 C26.5 82 24 79 11 75 C24 71 26.5 68 29 53 Z" fill="#F2F6FB"/>
+          <path d="M197 156 C198.3 163 199.5 164.5 206 167 C199.5 169.5 198.3 171 197 178 C195.7 171 194.5 169.5 188 167 C194.5 164.5 195.7 163 197 156 Z" fill="#BCD2E8" opacity="0.9"/>
+          <circle cx="101" cy="17" r="2.4" fill="#EDF3FB" opacity="0.8"/>
+          <circle cx="231" cy="68" r="2" fill="#EDF3FB" opacity="0.7"/>
+          <circle cx="61" cy="167" r="2" fill="#EDF3FB" opacity="0.55"/>
+          <circle cx="35" cy="212" r="1.8" fill="#EDF3FB" opacity="0.5"/>
+          <circle cx="206" cy="230" r="2" fill="#EDF3FB" opacity="0.5"/>
+          <path d="M74 54 C86 55 94 64 94 78 L97 156 C98 172 90 184 76 185 C61 186 52 175 53 160 L54 78 C55 64 63 54 74 54 Z" fill="url(#wrcBooster)"/>
+          <path d="M78 60 C88 62 94 68 94 78 L97 156 C97 170 91 182 78 184 Z" fill="#A81F07" opacity="0.5"/>
+          <path d="M53 82 L94 82 L94 90 L53 90 Z" fill="#8E1806" opacity="0.85"/>
+          <path d="M166 54 C154 55 146 64 146 78 L143 156 C142 172 150 184 164 185 C179 186 188 175 187 160 L186 78 C185 64 177 54 166 54 Z" fill="url(#wrcBooster)"/>
+          <path d="M162 60 C152 62 146 68 146 78 L143 156 C143 170 149 182 162 184 Z" fill="#A81F07" opacity="0.5"/>
+          <path d="M146 82 L187 82 L187 90 L146 90 Z" fill="#8E1806" opacity="0.85"/>
+          <path d="M99 120 C96 145 97 168 103 185 L112 185 C108 162 106 140 106 122 Z" fill="#8E1A08"/>
+          <path d="M141 120 C144 145 143 168 137 185 L128 185 C132 162 134 140 134 122 Z" fill="#8E1A08"/>
+          <path d="M120 66 C133 74 141 86 142 100 L143 108 C143 128 133 165 120 194 C107 165 97 128 97 108 L98 100 C99 86 107 74 120 66 Z" fill="url(#wrcCream)"/>
+          <path d="M112 76 C106 86 103 100 103 116" stroke="#FBF3DD" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
+          <path d="M112 78 C116 81 117 88 113 96 C112 97.5 111 97.5 110 96 C107 88 108 81 112 78 Z" fill="#7E1506"/>
+          <path d="M128 78 C124 81 123 88 127 96 C128 97.5 129 97.5 130 96 C133 88 132 81 128 78 Z" fill="#7E1506"/>
+          <path d="M110 160 C102 164 98 172 99 181 C100 189 106 194 113 194 C118 194 120 190 120 185 L120 168 C118 163 114 160 110 160 Z" fill="#971E09"/>
+          <path d="M130 160 C138 164 142 172 141 181 C140 189 134 194 127 194 C122 194 120 190 120 185 L120 168 C122 163 126 160 130 160 Z" fill="#971E09"/>
+          <path d="M120 196 C132 201 139 211 138 222 C137 233 130 240 121 243 C119 243.5 117 243 115 241 C106 236 101 227 102 216 C103 206 110 199 120 196 Z" fill="url(#wrcFlame)"/>
+          <path d="M116 202 C124 205 129 212 128 220 C127 227 122 232 116 233 C110 230 107 223 108 215 C109 208 112 204 116 202 Z" fill="#8FB2FF" opacity="0.75"/>
+          <path d="M124 236 C128 234 130 230 129 226" stroke="#2F4FC4" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <rect width="240" height="240" filter="url(#wrcNoise)" opacity="0.05"/>
+        </svg>
+        </div>
+        <div>
+          <div class="lc-name">Westborough Rocketry Club</div>
+          <div class="lc-sub">Rebuilt &amp; led by Andrew<br>15 members · Westborough HS</div>
+        </div>
+      </div>
+      <div class="event-card reveal" style="--d:.16s">
+        <div class="eyebrow">Led by me · Run by the whole club</div>
+        <h4>Rocket Day</h4>
+        <p>A full-day program for rising 7th–9th graders: an intro presentation, a hands-on CAD lesson, rocket building, lunch, and a real launch to close it out.</p>
+        <div class="meta">
+          <div><b>Jun 13, 2026</b>Date</div>
+          <div><b>Westborough HS</b>10:00 – 2:45</div>
+          <div><b>~20</b>Students</div>
+          <div><b>Launch</b>Grand finale</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="block-head reveal"><span class="idx mono">004</span><h2 class="display">Propulsion — Skills &amp; Stack</h2><span class="tag">What I build with</span></div>
+  <div class="skills-grid">
+    <div class="skill-chip reveal"><div class="lbl">Python</div><div class="sub mono">Daily driver</div></div>
+    <div class="skill-chip reveal" style="--d:.05s"><div class="lbl">C++</div><div class="sub mono">Embedded work</div></div>
+    <div class="skill-chip reveal" style="--d:.1s"><div class="lbl">Java</div><div class="sub mono">Currently learning</div></div>
+    <div class="skill-chip reveal" style="--d:.15s"><div class="lbl">Fusion 360</div><div class="sub mono">CAD + assemblies</div></div>
+    <div class="skill-chip reveal" style="--d:.2s"><div class="lbl">OpenRocket</div><div class="sub mono">Flight simulation</div></div>
+    <div class="skill-chip reveal" style="--d:.25s"><div class="lbl">Raspberry Pi</div><div class="sub mono">Embedded Linux</div></div>
+    <div class="skill-chip reveal" style="--d:.3s"><div class="lbl">3D Printing</div><div class="sub mono">Rapid prototyping</div></div>
+    <div class="skill-chip reveal" style="--d:.35s"><div class="lbl">Electronics</div><div class="sub mono">Sensors · RFID · OLED</div></div>
+    <div class="skill-chip reveal" style="--d:.4s"><div class="lbl">PCB Design</div><div class="sub mono">Schematics &amp; layout</div></div>
+  </div>
+  <div class="program-row reveal">
+    <h4>MIT Beaver Works — Prerequisite Coursework, Completed</h4>
+    <div class="program-tags">
+      <span>Flight Control</span><span>Quadrotors</span><span>Linear Algebra</span>
+      <span>Probability &amp; Statistics</span><span>Systems Engineering</span>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="goals">
+  <div class="block-head reveal"><span class="idx mono">005</span><h2 class="display">Trajectory</h2><span class="tag">Where this is headed</span></div>
+  <div class="goal-block">
+    <div class="big-line reveal">The goal is <em>MIT</em>, aerospace or mechanical engineering. The plan is simple: keep building real things and keep flying them.</div>
+    <div class="footnote reveal" style="--d:.1s">Outside of engineering I play <b>violin in Chamber Orchestra</b>, and I qualified for <b>Junior District Orchestra</b>. Practicing a passage until it's right takes the same patience as debugging hardware.</div>
+    <div class="timeline">
+      <div class="t-item done reveal"><div class="t-dot"></div><h4>MIT Beaver Works prerequisite sequence <span class="chip">Complete</span></h4><p>Flight control, quadrotors, Python, linear algebra, probability. Every prereq for the autonomous drone racing course.</p></div>
+      <div class="t-item done reveal" style="--d:.06s"><div class="t-dot"></div><h4>Revived the Westborough Rocketry Club <span class="chip">Ongoing</span></h4><p>Took over a completely inactive club and grew it back to 15 members who build and fly together.</p></div>
+      <div class="t-item done reveal" style="--d:.12s"><div class="t-dot"></div><h4>American Rocketry Challenge — first season <span class="chip">Complete</span></h4><p>Flew our first competition season. Every flight became notes for the next build.</p></div>
+      <div class="t-item done reveal" style="--d:.18s"><div class="t-dot"></div><h4>Rocket Day — June 2026 <span class="chip">Complete</span></h4><p>A full-day program the whole club put on for ~20 rising 7th–9th graders. I led the planning: presentation, CAD lesson, build, and launch.</p></div>
+      <div class="t-item reveal" style="--d:.24s"><div class="t-dot"></div><h4>Better flight data <span class="chip now">In progress</span></h4><p>An altimeter in every club rocket and OpenRocket sims before each launch, so we stop guessing.</p></div>
+      <div class="t-item future reveal" style="--d:.3s"><div class="t-dot"></div><h4>ARC qualification campaign <span class="chip next">Next</span></h4><p>Back to the American Rocketry Challenge with a season of experience behind us.</p></div>
+      <div class="t-item future reveal" style="--d:.36s"><div class="t-dot"></div><h4>MIT — AeroAstro / MechE <span class="chip next">Target</span></h4><p>Where all of this is pointed.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="foot-grid">
+    <h2 class="display reveal">Let's build something<br>that <em>flies</em>.</h2>
+    <a class="mail reveal" style="--d:.1s" href="mailto:andrewvarughese4@gmail.com">andrewvarughese4@gmail.com&nbsp;→</a>
+  </div>
+  <div class="copy">
+    <span>© 2026 Andrew Varughese — Westborough, MA</span>
+    <span>Westborough Rocketry Club · Flying again</span>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 3 4.2 6.6 4.2 10.8H7.8C7.8 8.6 9 5 12 2z" fill="#FF5A1F"/><path d="M7.8 12.6l-2.2 4.2 3-1.1zM16.2 12.6l2.2 4.2-3-1.1z" fill="#C23310"/><path d="M12 15c1.7 1.3 1.9 3.2 0 5.2-1.9-2-1.7-3.9 0-5.2z" fill="#5B8CFF"/></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var clamp01 = function(v){ return Math.max(0, Math.min(1, v)); };
+  var easeInOut = function(t){ return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; };
+  var easeOut = function(t){ return 1 - Math.pow(1 - t, 3); };
+  var easeIn = function(t){ return t*t*t; };
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ----- scroll progress bar + nav state ----- */
+  var bar = $('scrollBar');
+  var nav = $('topNav');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  /* ----- starfield ----- */
+  var canvas = $('stars'), ctx = canvas.getContext('2d');
+  var stars = [], W = 0, H = 0, lastW = 0, lastH = 0;
+  var warp = 0; // 0..1, set by the launch sequence
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // don't regenerate the field for small height changes (mobile URL bar show/hide)
+    if(stars.length && W === lastW && Math.abs(H - lastH) < 140) return;
+    lastW = W; lastH = H;
+    var n = Math.min(240, Math.round(W * H / 17000));
+    stars = [];
+    for(var i = 0; i < n; i++){
+      stars.push({
+        x: Math.random() * W, y: Math.random() * H,
+        z: Math.random() * 0.8 + 0.2,
+        r: Math.random() * 1.1 + 0.35,
+        tw: Math.random() * Math.PI * 2,
+        ts: Math.random() * 0.9 + 0.4
+      });
+    }
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  // pointer parallax (desktop only) + occasional shooting stars
+  var meteors = [], nextMeteor = 5000;
+  var ptX = 0, ptY = 0, ptTX = 0, ptTY = 0;
+  if(!reduceMotion && window.matchMedia('(pointer:fine)').matches){
+    window.addEventListener('pointermove', function(e){
+      ptTX = e.clientX / W - 0.5;
+      ptTY = e.clientY / H - 0.5;
+    }, { passive:true });
+  }
+  function drawStars(t){
+    ctx.clearRect(0, 0, W, H);
+    ptX += (ptTX - ptX) * 0.04;
+    ptY += (ptTY - ptY) * 0.04;
+    var speed = 0.16 + easeIn(warp) * 15;
+    var streak = easeIn(warp) * 52;
+    ctx.fillStyle = '#DCE4F2';
+    for(var i = 0; i < stars.length; i++){
+      var s = stars[i];
+      if(!reduceMotion){
+        s.y += speed * s.z;
+        if(s.y > H + 4){ s.y = -4; s.x = Math.random() * W; }
+      }
+      var dx = s.x - ptX * 26 * s.z;
+      var dy = s.y - ptY * 16 * s.z;
+      var a = (0.32 + 0.28 * Math.sin(t * 0.001 * s.ts + s.tw)) * s.z + 0.08;
+      ctx.globalAlpha = Math.max(0.05, Math.min(0.7, a));
+      if(streak > 1){
+        ctx.fillRect(dx, dy - streak * s.z, s.r > 0.9 ? 1.4 : 1, streak * s.z);
+      } else {
+        ctx.beginPath(); ctx.arc(dx, dy, s.r, 0, 6.2832); ctx.fill();
+      }
+    }
+    if(!reduceMotion){
+      if(t > nextMeteor && warp < 0.05 && meteors.length < 2){
+        meteors.push({
+          x: W * (0.15 + Math.random() * 0.7), y: H * Math.random() * 0.35,
+          vx: (Math.random() > 0.5 ? 1 : -1) * (3.5 + Math.random() * 3), vy: 2 + Math.random() * 2,
+          life: 1
+        });
+        nextMeteor = t + 7000 + Math.random() * 9000;
+      }
+      for(var m = meteors.length - 1; m >= 0; m--){
+        var mt = meteors[m];
+        mt.x += mt.vx; mt.y += mt.vy; mt.life -= 0.014;
+        if(mt.life <= 0){ meteors.splice(m, 1); continue; }
+        ctx.globalAlpha = mt.life * 0.7;
+        ctx.strokeStyle = '#DCE4F2';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(mt.x, mt.y);
+        ctx.lineTo(mt.x - mt.vx * 9, mt.y - mt.vy * 9);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ----- launch sequence ----- */
+  var pinOuter = $('pinOuter');
+  var wrap = $('rocketWrap');
+  var clockEl = $('clock'), altEl = $('alt'), stageEl = $('stageLabel');
+  var hintEl = $('pinHint');
+  var guide = $('guideLine');
+  var glowAmbient = $('glowAmbient'), glowIgnite = $('glowIgnite');
+  var flame = $('gFlame');
+  var liftWord = $('liftoffWord');
+  var velEl = $('vel');
+  var svgEl = $('rocketSvg');
+  var blueprint = $('gBlueprint');
+  var shock = $('shockRing');
+  var trail = $('trail');
+  var smokeGroup = $('gSmoke');
+  var railFill = $('railFill');
+  var railNodes = Array.prototype.slice.call(document.querySelectorAll('.rail-node'));
+  var puffs = Array.prototype.slice.call(document.querySelectorAll('#gSmoke .puff'));
+  var puffParams = puffs.map(function(el, i){
+    var cx = +el.getAttribute('cx');
+    return { el: el, dir: cx < 160 ? -1 : 1, spread: 26 + (i % 3) * 16, rate: 1.5 + (i % 4) * 0.45 };
+  });
+  // each part separates and restacks on its own window — nose leads out, motor leads back in
+  var parts = [
+    { el: $('gNose'),  off: -150, rot: -2.2, s0: 0.02, s1: 0.38, a0: 0.64, a1: 0.76 },
+    { el: $('gBay'),   off: -82,  rot:  1.6, s0: 0.09, s1: 0.44, a0: 0.61, a1: 0.73 },
+    { el: $('gMotor'), off:  95,  rot:  2.8, s0: 0.16, s1: 0.50, a0: 0.58, a1: 0.70 }
+  ];
+  var callouts = [
+    { el: $('coNose'),  at: 0.09, num: '001', label: 'RECOVERY' },
+    { el: $('coBay'),   at: 0.21, num: '002', label: 'AVIONICS' },
+    { el: $('coBody'),  at: 0.33, num: '003', label: 'AIRFRAME' },
+    { el: $('coMotor'), at: 0.45, num: '004', label: 'PROPULSION' }
+  ];
+  var pS = 0;
+  function setStage(num, label){
+    if(stageEl.dataset.k === num + label) return;
+    stageEl.dataset.k = num + label;
+    stageEl.innerHTML = '<span class="num">' + num + '</span> — ' + label;
+  }
+  function pad4(v){ return v.toFixed(1).length < 4 ? '0' + v.toFixed(1) : v.toFixed(1); }
+
+  function phase(p, a, b){ return clamp01((p - a) / (b - a)); }
+
+  function pinUpdate(t){
+    var total = pinOuter.offsetHeight - window.innerHeight;
+    var rect = pinOuter.getBoundingClientRect();
+    // skip all style writes while the launch section is far offscreen
+    if(rect.top > window.innerHeight + 140 || rect.bottom < -140){
+      pS = total > 0 ? clamp01(-rect.top / total) : 0;
+      warp *= 0.9; if(warp < 0.001) warp = 0;
+      return;
+    }
+    var target = total > 0 ? clamp01(-rect.top / total) : 0;
+    pS += (target - pS) * 0.14;
+    if(Math.abs(target - pS) < 0.0004) pS = target;
+    var p = pS;
+
+    // staggered separation + restack, with a slight zero-g tumble per part
+    var fMax = 0;
+    for(var i = 0; i < parts.length; i++){
+      var pt = parts[i];
+      var fi = easeInOut(phase(p, pt.s0, pt.s1)) * (1 - easeInOut(phase(p, pt.a0, pt.a1)));
+      if(fi > fMax) fMax = fi;
+      pt.el.style.transform = 'translateY(' + (pt.off * fi).toFixed(2) + 'px) rotate(' + (pt.rot * fi).toFixed(2) + 'deg)';
+    }
+    var g = easeOut(phase(p, 0.80, 0.86));   // ignition
+    var l = phase(p, 0.87, 1);               // liftoff
+    // fade the star-warp back out once the launch section scrolls past
+    var past = clamp01((window.innerHeight - rect.bottom) / (window.innerHeight * 0.7));
+    warp = l * (1 - past);
+
+    guide.style.opacity = (fMax * 0.5).toFixed(3);
+    blueprint.style.opacity = (fMax * 0.9).toFixed(3);
+    svgEl.style.setProperty('--bp', fMax.toFixed(3));
+
+    for(var j = 0; j < callouts.length; j++){
+      var c = callouts[j];
+      c.el.classList.toggle('visible', p >= c.at && p <= 0.575);
+    }
+
+    var flicker = 1 + 0.05 * Math.sin(t * 0.045);
+    var fy = Math.max(0.001, g * (1 + l * 1.7) * flicker);
+    flame.style.opacity = g.toFixed(3);
+    flame.style.transform = 'scale(' + (0.55 + 0.45 * g).toFixed(3) + ',' + fy.toFixed(3) + ')';
+
+    // ignition shockwave ring
+    var sh = phase(p, 0.80, 0.87);
+    shock.style.opacity = ((sh > 0 && sh < 1) ? (1 - sh) * 0.7 : 0).toFixed(3);
+    shock.style.transform = 'scale(' + (0.25 + sh * 3.1).toFixed(3) + ')';
+
+    // launch-pad smoke billowing outward
+    var sm = phase(p, 0.81, 1);
+    smokeGroup.style.opacity = (Math.min(1, g * 1.3) * (1 - sm * 0.75)).toFixed(3);
+    for(var q = 0; q < puffParams.length; q++){
+      var pp = puffParams[q];
+      pp.el.style.transform = 'translate(' + (pp.dir * sm * pp.spread).toFixed(1) + 'px,' + (-sm * 6).toFixed(1) + 'px) scale(' + (0.35 + sm * pp.rate).toFixed(3) + ')';
+    }
+
+    // vapor trail stretching behind the rocket
+    trail.style.opacity = (Math.min(0.8, l * 2) * (1 - l * 0.25)).toFixed(3);
+    trail.style.transform = 'scale(1,' + Math.max(0.001, Math.pow(l, 2.3) * 1.35).toFixed(3) + ')';
+
+    // engine shake, liftoff, and a slight camera push-in
+    var shake = g * (1 - l) * 2.1;
+    var sx = Math.sin(t * 0.09) * shake;
+    var sy = Math.cos(t * 0.117) * shake;
+    var lift = -Math.pow(l, 2.3) * window.innerHeight * 1.45;
+    wrap.style.transform = 'translate3d(' + sx.toFixed(2) + 'px,' + (lift + sy).toFixed(2) + 'px,0) scale(' + (1 + fMax * 0.03 + l * 0.05).toFixed(4) + ')';
+
+    glowAmbient.style.opacity = (0.10 + fMax * 0.10 + g * 0.15).toFixed(3);
+    glowIgnite.style.opacity = (g * 0.55 * (1 - l * 0.4)).toFixed(3);
+
+    var lw = clamp01((l - 0.35) / 0.3);
+    liftWord.style.opacity = (lw * 0.9).toFixed(3);
+    liftWord.style.transform = 'translate(-50%,-50%) scale(' + (0.94 + lw * 0.08).toFixed(3) + ')';
+
+    hintEl.style.opacity = p > 0.02 ? 0 : 1;
+    hintEl.style.pointerEvents = p > 0.02 ? 'none' : 'auto';
+
+    if(p < 0.80){
+      clockEl.textContent = 'T-' + pad4(10 * (1 - p / 0.80));
+    } else {
+      clockEl.textContent = 'T+' + pad4((p - 0.80) / 0.20 * 4);
+    }
+    altEl.textContent = 'ALT ' + String(Math.round(Math.pow(l, 2.2) * 1200)).padStart(4, '0') + ' M';
+    velEl.textContent = 'VEL ' + String(Math.round(Math.pow(l, 1.8) * 320)).padStart(4, '0') + ' M/S';
+
+    railFill.style.height = (p * 100).toFixed(1) + '%';
+    for(var r = 0; r < railNodes.length; r++){
+      railNodes[r].classList.toggle('on', p >= +railNodes[r].dataset.at);
+    }
+
+    if(p < 0.09) setStage('000', 'STANDBY');
+    else if(p <= 0.575){
+      var s = callouts[0];
+      for(var k = 0; k < callouts.length; k++){ if(p >= callouts[k].at) s = callouts[k]; }
+      setStage(s.num, s.label);
+    }
+    else if(p < 0.76) setStage('005', 'RESTACK');
+    else if(p < 0.80) setStage('006', 'ARMED');
+    else if(p < 0.87) setStage('007', 'IGNITION');
+    else if(p < 0.985) setStage('008', 'LIFTOFF');
+    else setStage('009', 'ORBIT');
+  }
+
+  /* ----- main loop / reduced motion ----- */
+  if(!reduceMotion){
+    (function frame(t){
+      drawStars(t || 0);
+      pinUpdate(t || 0);
+      requestAnimationFrame(frame);
+    })(0);
+  } else {
+    document.body.classList.add('rm');
+    drawStars(0);
+    flame.style.opacity = '0.85';
+    flame.style.transform = 'scale(1,1)';
+    guide.style.opacity = '0';
+    glowAmbient.style.opacity = '0.18';
+    hintEl.style.opacity = '0';
+    clockEl.textContent = 'T-00.0';
+    setStage('000', 'ALL SYSTEMS GO');
+    railFill.style.height = '100%';
+    for(var n = 0; n < railNodes.length; n++){ railNodes[n].classList.add('on'); }
+    for(var i = 0; i < callouts.length; i++){ callouts[i].el.classList.add('visible'); }
+  }
+
+  /* ----- reveal on scroll ----- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ----- count-up stats ----- */
+  var counters = document.querySelectorAll('[data-count]');
+  if(reduceMotion){
+    counters.forEach(function(el){ el.textContent = el.dataset.count + (el.dataset.suffix || ''); });
+  } else {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        cio.unobserve(en.target);
+        var el = en.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
+        var t0 = performance.now(), dur = 1100;
+        (function tick(now){
+          var k = easeOut(clamp01((now - t0) / dur));
+          el.textContent = Math.round(end * k) + suf;
+          if(k < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function(el){ el.textContent = '0' + (el.dataset.suffix || ''); cio.observe(el); });
+  }
+
+  /* ----- nav active link ----- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav a.nl'));
+  var secIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        navLinks.forEach(function(link){
+          link.classList.toggle('active', link.getAttribute('href') === '#' + en.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  ['log','rocketry','skills','goals','contact'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) secIO.observe(el);
+  });
+
+  /* ----- autopilot: press L (or click the hint) to fly the whole sequence ----- */
+  var apActive = false;
+  function flySequence(){
+    if(reduceMotion || apActive) return;
+    var startY = pinOuter.offsetTop;
+    var endY = startY + pinOuter.offsetHeight - window.innerHeight;
+    var fromY = window.scrollY < startY ? startY : window.scrollY;
+    var dist = endY - fromY;
+    if(dist <= 0) return;
+    window.scrollTo({ top: fromY, behavior: 'instant' });
+    var dur = Math.max(9000, Math.min(16000, dist * 3.4));
+    var t0 = performance.now();
+    apActive = true;
+    (function step(now){
+      if(!apActive) return;
+      var k = clamp01((now - t0) / dur);
+      var e2 = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      window.scrollTo({ top: fromY + dist * e2, behavior: 'instant' });
+      if(k < 1) requestAnimationFrame(step); else apActive = false;
+    })(t0);
+  }
+  ['wheel', 'touchstart'].forEach(function(ev){
+    window.addEventListener(ev, function(){ apActive = false; }, { passive: true });
+  });
+  window.addEventListener('keydown', function(e){
+    if(e.metaKey || e.ctrlKey || e.altKey) return;
+    if(e.key === 'l' || e.key === 'L'){
+      if(apActive){ apActive = false; } else { flySequence(); }
+    } else if(apActive){
+      apActive = false;
+    }
+  });
+  hintEl.addEventListener('click', flySequence);
+
+  /* ----- back-to-top rocket ----- */
+  var toTopBtn = $('toTop');
+  window.addEventListener('scroll', function(){
+    toTopBtn.classList.toggle('show', window.scrollY > window.innerHeight * 1.5);
+  }, { passive: true });
+  toTopBtn.addEventListener('click', function(){
+    apActive = false;
+    toTopBtn.classList.add('fly');
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+    setTimeout(function(){ toTopBtn.classList.remove('fly'); }, 700);
+  });
+
+  /* ----- timeline draws itself in ----- */
+  var timelineEl = document.querySelector('.timeline');
+  if(timelineEl && !reduceMotion){
+    var tio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); tio.unobserve(en.target); }
+      });
+    }, { threshold: 0.1 });
+    tio.observe(timelineEl);
+  } else if(timelineEl){
+    timelineEl.classList.add('in');
+  }
+
+  /* ----- hold the countdown when the tab goes to the background ----- */
+  var baseTitle = document.title;
+  document.addEventListener('visibilitychange', function(){
+    document.title = document.hidden ? 'T-∞ — countdown holding' : baseTitle;
+  });
+})();
+</script>
+
+</body>
+</html>
